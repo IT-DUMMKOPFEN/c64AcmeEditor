@@ -12,6 +12,7 @@
 ;
 ;  With the KERNAL off, its interrupt vectors are gone. The CPU then reads
 ;  the IRQ/NMI vectors from RAM at $fffa-$ffff - this routine sets them:
+;    * the KERNAL timer interrupt (CIA 1) is switched off
 ;    * IRQ  -> your routine (see the "Raster IRQ without KERNAL" snippet)
 ;    * NMI  -> an RTI. The NMI is never acknowledged, so the RESTORE key
 ;              cannot disturb the program any more ("NMI blocker").
@@ -23,6 +24,9 @@
         !zone rom_off
 rom_off
         sei
+        lda #$7f                ; CIA 1: switch off the timer interrupt of
+        sta $dc0d               ;  the KERNAL - without the KERNAL nobody
+        lda $dc0d               ;  would acknowledge it (endless interrupts)
         lda #$35                ; RAM at $a000-$bfff and $e000-$ffff, I/O on
         sta $01
         lda #<.nmi

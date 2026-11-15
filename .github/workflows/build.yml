@@ -153,7 +153,7 @@ jobs:
             (https://vice-emu.sourceforge.io/ - Linux: `sudo apt install vice` or Flatpak `net.sf.VICE`, macOS: VICE .dmg or `brew install vice`).
             The editor finds an installed VICE automatically, or set the path in Settings > Tools.
 
-            New in 0.3b: snippet library with 56 documented code snippets (Ctrl+I) and an intro template
+            New in 0.3b: snippet library with 55 documented code snippets (Ctrl+I) and an intro template
             (Koala picture, SID music, sprite scroller in the open border).
 
             See the README for first-start notes (unsigned app on macOS / Windows SmartScreen).

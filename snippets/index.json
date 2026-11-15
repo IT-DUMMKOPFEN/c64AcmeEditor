@@ -230,14 +230,6 @@
    "description": "Koala Painter is the most common C64 multicolour picture format (160 x 200 pixels, 4 colours per 8x8 cell). The file (10003 bytes):"
   },
   {
-   "id": "show_ocp",
-   "title": "Show an Advanced Art Studio picture (.ocp / .mpic, multicolour)",
-   "category": "Graphics",
-   "kind": "program",
-   "file": "graphics/show_ocp.asm",
-   "description": "OCP Advanced Art Studio saves multicolour pictures like Koala Painter, but in a different order (10018 bytes with load address):"
-  },
-  {
    "id": "show_raw",
    "title": "Show a picture from separate raw files (bitmap, screen, colours)",
    "category": "Graphics",

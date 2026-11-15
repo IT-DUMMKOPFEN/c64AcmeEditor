@@ -8,7 +8,8 @@
 ;
 ;  stripes_frame  shows the effect for about one frame (19656 cycles).
 ;  Call it in a loop while your program "works" (decrunching, waiting ...).
-;  The colours come from the SID noise generator (voice 3).
+;  The colours come from the SID noise generator (voice 3) - in VICE the
+;  sound must be switched on, otherwise $d41b does not change.
 ;
 ;  Changes: A, X, Y
 ;==============================================================================

@@ -53,11 +53,11 @@ by **IT-Dummköpfe** - MIT license
   registers, KERNAL routines, PETSCII and screen codes, colours, raster
   interrupts, sprites, scrolling, SID music, bitmaps, speed tricks, Exomizer
   and VICE. Ctrl+F1 opens the page for the word at the cursor.
-- **Snippet library** (Ctrl+I): 56 documented code snippets, searchable -
+- **Snippet library** (Ctrl+I): 55 documented code snippets, searchable -
   BASIC start, raster IRQs (with/without KERNAL, chains, stable double IRQ,
   CIA timer), joystick and keyboard, text output, simple and smooth
   scrollers, colour cycling, own charsets, pictures (Koala, Art Studio,
-  Advanced Art Studio, Doodle, raw data), bitmap plot, VIC banks, sprites,
+  Doodle, raw data), bitmap plot, VIC banks, sprites,
   SID music, sound effects, the intro "drone" sound, raster bars, open
   borders, fades, maths (16-bit, multiply, divide, random), memory copy,
   macros, disk load/save/directory. Routines are inserted at the cursor,

@@ -436,7 +436,7 @@
     const body = el('div', null,
       el('div', { class: 'about-head' }, el('span', { class: 'stripes', html: '<i></i><i></i><i></i><i></i><i></i>' }),
         el('div', null, el('h3', { text: `${info.name}` }), el('p', { text: `Version ${info.version}  -  by ${info.author}` }))),
-      el('p', { text: 'An editor for 6502 assembler on the Commodore 64 with live checking, sanity check, memory map, ACME, Exomizer, sidreloc, VICE support, 21 documented example programs, a library of 56 code snippets and a help center.' }),
+      el('p', { text: 'An editor for 6502 assembler on the Commodore 64 with live checking, sanity check, memory map, ACME, Exomizer, sidreloc, VICE support, 21 documented example programs, a library of 55 code snippets and a help center.' }),
       el('table', { class: 'about-facts' }, ...[
         ['Name', info.name], ['Version', info.version], ['Author', info.author], ['License', 'MIT (the bundled tools have their own licenses)'],
         ['Project page', 'https://github.com/IT-DUMMKOPFEN/c64AcmeEditor']

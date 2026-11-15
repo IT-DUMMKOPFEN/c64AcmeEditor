@@ -11,6 +11,8 @@
 ;  How to use:  jsr sid_random_init   (once)
 ;               lda $d41b             ; random byte, whenever you need one
 ;  Note: reading twice within a few cycles gives the same value.
+;  In VICE the sound must be switched on (Settings > Sound), otherwise the
+;  SID is not emulated and $d41b always returns the same value.
 ;==============================================================================
 
         !zone sid_random_init

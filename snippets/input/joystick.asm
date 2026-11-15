@@ -19,14 +19,18 @@
 ;  why most games use port 2. read_joy1 is the same for port 1.
 ;
 ;  How to use:  jsr read_joy2      then check joy_dx, joy_dy, joy_press
-;  Changes:     A, X
+;  Changes:     A, X, Y
+;  Both ports can be read in the same frame (2 players): each port has its
+;  own memory for "pressed last time"; read the results after each call.
 ;==============================================================================
 
         !zone read_joy
 read_joy2
+        ldy #0                  ; Y = port index (own "last state" per port)
         lda $dc00               ; port 2
         jmp .decode
 read_joy1
+        ldy #1
         lda $dc01               ; port 1
 .decode
         sta joy_raw
@@ -53,11 +57,11 @@ read_joy1
 +       sta joy_fire
         ; new press = pressed now AND not pressed in the last call
         tax                     ; X = fire now (1 = pressed)
-        and joy_last            ; joy_last = 1 means: was NOT pressed
+        and joy_last,y          ; joy_last = 1 means: was NOT pressed
         sta joy_press
         txa
         eor #1                  ; remember for the next call: 1 = not pressed
-        sta joy_last
+        sta joy_last,y
         rts
 
 joy_raw     !byte 0
@@ -65,4 +69,4 @@ joy_dx      !byte 0             ; $ff, 0 or 1
 joy_dy      !byte 0
 joy_fire    !byte 0             ; 1 = button held
 joy_press   !byte 0             ; 1 = button newly pressed
-joy_last    !byte 1             ; internal: 1 = not pressed last time
+joy_last    !byte 1, 1          ; internal, port 2 / port 1: 1 = not pressed last time

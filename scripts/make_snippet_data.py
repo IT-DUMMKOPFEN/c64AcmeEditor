@@ -5,7 +5,6 @@
 
 Writes snippets/data/:
     picture.kla   Koala Painter (multicolour)           load $6000, 10003 bytes
-    picture.ocp   Advanced Art Studio (multicolour)     load $2000, 10018 bytes
     picture.art   Art Studio (hires)                    load $2000,  9011 bytes
     picture.dd    Doodle (hires)                        load $5c00,  9218 bytes
     bitmap.bin / screen.bin / colors.bin   raw multicolour data without load address
@@ -42,11 +41,6 @@ def main():
     open(os.path.join(OUT, 'bitmap.bin'), 'wb').write(bitmap)
     open(os.path.join(OUT, 'screen.bin'), 'wb').write(screen)
     open(os.path.join(OUT, 'colors.bin'), 'wb').write(color + bytes([bg]))
-
-    # Advanced Art Studio: bitmap $2000, screen $3f40, border $4328, background $4329, colours $4338
-    ocp = bytearray([0x00, 0x20]) + bitmap + screen + bytes([border, bg]) + bytes(14) + color
-    assert len(ocp) == 2 + 0x4720 - 0x2000
-    open(os.path.join(OUT, 'picture.ocp'), 'wb').write(ocp)
 
     # hires conversion
     hbm = bytearray(8000)

@@ -10,7 +10,7 @@
 ;
 ;  The KERNAL part (keyboard) runs only once per frame, in the last zone.
 ;
-;  How to use:  jsr chain_init
+;  How to use:  jsr chain_init      ...      jsr chain_stop
 ;==============================================================================
 
 ZONES       = 4
@@ -65,3 +65,19 @@ chain_zone   !byte 0
 chain_lines  !byte $10, $72, $a2, $d2   ; must be in ascending order
 chain_border !byte 0, 2, 5, 6
 chain_bg     !byte 0, 9, 13, 14
+
+        !zone chain_stop
+chain_stop                      ; back to the normal KERNAL interrupt
+        sei
+        lda #0
+        sta $d01a
+        lda #$ff
+        sta $d019
+        lda #$31
+        sta $0314
+        lda #$ea
+        sta $0315
+        lda #$81
+        sta $dc0d
+        cli
+        rts
