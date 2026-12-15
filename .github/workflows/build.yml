@@ -54,7 +54,7 @@ jobs:
             os: windows-latest
             target: win
           - name: macOS Apple Silicon
-            os: macos-14
+            os: macos-15
             target: mac
           - name: Linux x64
             os: ubuntu-22.04
